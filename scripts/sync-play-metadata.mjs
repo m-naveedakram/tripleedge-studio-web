@@ -39,7 +39,7 @@ const LIVE_PACKAGES = [
   'com.tripleedgestudio.assamesebirthdayphotoframes',
 ];
 
-const REVIEW_COUNT = 2;
+const REVIEW_COUNT = 3;
 const LIVE_COUNT = LIVE_PACKAGES.length;
 
 function decodeHtml(raw) {

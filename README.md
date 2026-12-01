@@ -160,3 +160,13 @@ Folder: `vintage_christmas/`. Developer: TripleEdge Studio. Package: `com.triple
 - Support: https://tripleedge-studio.vercel.app/vintage_christmas/support.html
 
 Pages describe the app source: local scrapbook, no photo or other permissions, AdMob + UMP (max rating G, rewarded sticker unlocks), Firebase Analytics + Crashlytics, PNG export to `Pictures/VintageChristmasJournal`, Android auto-backup enabled. The homepage card shows the app as “In review”.
+
+## USB Screen Mirroring
+
+Folder: `usb_screen_mirroring/`. Developer: TripleEdge Studio. Package: `com.tripleedgestudio.usbscreenmirroring` (from the app's `google-services.json`).
+
+- Privacy: https://tripleedge-studio.vercel.app/usb_screen_mirroring/privacy.html
+- Terms: https://tripleedge-studio.vercel.app/usb_screen_mirroring/terms.html
+- Support: https://tripleedge-studio.vercel.app/usb_screen_mirroring/support.html
+
+Pages describe the app source: a connection guide/diagnostics tool (it does not mirror or record the screen), local connection history, AdMob + UMP (banner, capped interstitial after the USB wizard, opt-in rewarded ad-free period), Firebase Analytics + Crashlytics switched on only after consent. `icon.png` is the 512 px store icon converted from JPEG. The homepage card shows the app as “In review”.
