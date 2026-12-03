@@ -25,7 +25,7 @@ for (const name of ['index.html','legal.html']) {
   assert.equal(style(read(name)), style(baseline(name)), `${name} styles changed`);
   // Compare surrounding markup, allowing this app's entry both before and after an approved commit.
   if (name === 'index.html') {
-    const cards = [['khmer_keyboard','src="khmer_keyboard/icon.png"'],['pocket_soundboard','src="pocket_soundboard/icon.png"'],['ocr_text_scanner','src="ocr_text_scanner/icon.png"'],['tilepaw','href="tilepaw/privacy.html"'],['kawaii_zipper','com.tripleedgestudio.kawaiizipper'],['kannada_birthday','com.tripleedgestudio.kannadabirthdayframe'],['bhojpuri_birthday','src="bhojpuri_birthday/icon.png"'],['assamese_birthday','src="assamese_birthday/icon.png"'],['maithili_birthday','src="maithili_birthday/icon.png"'],['vintage_christmas','src="vintage_christmas/icon.png"'],['usb_screen_mirroring','src="usb_screen_mirroring/icon.png"'],['qibla_finder_compass','src="qibla_finder_compass/icon.png"'],['telugu_birthday','src="telugu_birthday/icon.png"'],['drive_companion','src="drive_companion/icon.png"'],['fiveg_lte','href="fiveg_lte/privacy.html"']];
+    const cards = [['khmer_keyboard','src="khmer_keyboard/icon.png"'],['pocket_soundboard','src="pocket_soundboard/icon.png"'],['ocr_text_scanner','src="ocr_text_scanner/icon.png"'],['tilepaw','href="tilepaw/privacy.html"'],['kawaii_zipper','com.tripleedgestudio.kawaiizipper'],['kannada_birthday','com.tripleedgestudio.kannadabirthdayframe'],['bhojpuri_birthday','src="bhojpuri_birthday/icon.png"'],['assamese_birthday','src="assamese_birthday/icon.png"'],['maithili_birthday','src="maithili_birthday/icon.png"'],['vintage_christmas','src="vintage_christmas/icon.png"'],['usb_screen_mirroring','src="usb_screen_mirroring/icon.png"'],['qibla_finder_compass','src="qibla_finder_compass/icon.png"'],['telugu_birthday','src="telugu_birthday/icon.png"'],['drive_companion','src="drive_companion/icon.png"'],['tv_remote','src="tv_remote/icon.png"'],['fiveg_lte','href="fiveg_lte/privacy.html"']];
     const removeCard = input => cards.reduce((html, [, needle]) => {
       const pos = html.indexOf(needle);
       if (pos < 0) return html;
@@ -42,6 +42,7 @@ for (const name of ['index.html','legal.html']) {
       .replace(/      <div class="app-block">\n        <h2>Pocket Soundboard<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
       .replace(/      <div class="app-block">\n        <h2>USB Screen Mirroring<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
       .replace(/      <div class="app-block">\n        <h2>Vintage Christmas Postcard Maker<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
+      .replace(/      <div class="app-block">\n        <h2>Tv Remote<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
       .replace(/      <div class="app-block">\n        <h2>Maithili Birthday Photo Frames<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
       .replace(/      <div class="app-block">\n        <h2>Assamese Birthday Photo Frames<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
       .replace(/      <div class="app-block">\n        <h2>Bhojpuri Birthday Photo Frames<\/h2>[\s\S]*?        <\/div>\n      <\/div>\n/, '')
@@ -117,8 +118,8 @@ const locations = html => Array.from(html.matchAll(/<loc>([^<]+)<\/loc>/g), matc
 const oldLocations = locations(baseline('sitemap.xml'));
 const newLocations = locations(read('sitemap.xml'));
 assert(oldLocations.every(url => newLocations.includes(url)), 'Existing sitemap URL removed');
-for (const app of ['khmer_keyboard','pocket_soundboard','ocr_text_scanner','tilepaw','bhojpuri_birthday','assamese_birthday','maithili_birthday','vintage_christmas','usb_screen_mirroring']) for (const page of pages) assert.equal(newLocations.filter(url => url === `https://tripleedge-studio.vercel.app/${app}/${page}.html`).length, 1);
-const introducedUrls = ['khmer_keyboard','pocket_soundboard','ocr_text_scanner','tilepaw','bhojpuri_birthday','assamese_birthday','maithili_birthday','vintage_christmas','usb_screen_mirroring'].flatMap(app => pages.map(page => `https://tripleedge-studio.vercel.app/${app}/${page}.html`)).filter(url => !oldLocations.includes(url)).length;
+for (const app of ['khmer_keyboard','pocket_soundboard','ocr_text_scanner','tilepaw','bhojpuri_birthday','assamese_birthday','maithili_birthday','vintage_christmas','usb_screen_mirroring','tv_remote']) for (const page of pages) assert.equal(newLocations.filter(url => url === `https://tripleedge-studio.vercel.app/${app}/${page}.html`).length, 1);
+const introducedUrls = ['khmer_keyboard','pocket_soundboard','ocr_text_scanner','tilepaw','bhojpuri_birthday','assamese_birthday','maithili_birthday','vintage_christmas','usb_screen_mirroring','tv_remote'].flatMap(app => pages.map(page => `https://tripleedge-studio.vercel.app/${app}/${page}.html`)).filter(url => !oldLocations.includes(url)).length;
 const introducedGlobalUrls = ['https://tripleedge-studio.vercel.app/terms.html'].filter(url => !oldLocations.includes(url)).length;
 assert.equal(newLocations.length,oldLocations.length+introducedUrls+introducedGlobalUrls);
 JSON.parse(read('site.webmanifest'));
