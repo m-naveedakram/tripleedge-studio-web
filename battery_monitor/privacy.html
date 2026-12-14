@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Battery Temp &amp; Heat Alerts</title>
+<meta name="description" content="How Battery Temp &amp; Heat Alerts stores local battery history and uses Google advertising, consent and analytics services.">
+<link rel="canonical" href="https://tripleedge-studio.vercel.app/battery_monitor/privacy.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy — Battery Temp &amp; Heat Alerts">
+<meta property="og:url" content="https://tripleedge-studio.vercel.app/battery_monitor/privacy.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.5; color: #1a1a1a; background: #fff; max-width: 700px; margin: 40px auto; padding: 0 24px 48px; }
+    h1 { font-size: 22pt; font-weight: bold; margin-bottom: 4px; }
+    h2 { font-size: 14pt; font-weight: bold; margin-top: 28px; margin-bottom: 12px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    .subtitle { font-size: 14pt; font-weight: bold; color: #444; margin-bottom: 8px; }
+    .meta { color: #666; font-size: 10pt; margin-bottom: 24px; }
+    .contact-box { background: #f5f5f8; border: 1px solid #ddd; padding: 16px; margin-top: 12px; }
+    .contact-box p { margin-bottom: 6px; }
+    a { color: #1a56db; }
+  </style>
+</head><body><main>
+<h1>Privacy Policy</h1><p class="subtitle">Battery Temp &amp; Heat Alerts</p>
+<p class="meta"><strong>Last updated:</strong> December 13, 2026</p>
+
+<p><strong>TripleEdge Studio</strong> provides Battery Temp &amp; Heat Alerts (Android package <strong>com.tripleedgestudio.batterytempheatalerts</strong>), installed as <strong>Battery Monitor</strong>. This policy covers the Android app.</p>
+<h2>1. Battery information and local records</h2>
+<p>The app reads battery temperature, level, charging status, charger connection, voltage and current reported by Android, where supported. On Android 10 and later it also shows Android's device thermal status as a separate value. These readings describe information supplied by your device; they are not CPU temperature measurements or a battery health diagnosis.</p>
+<p>Preferences are stored in private app storage. During a monitoring session, the app saves sampled valid battery temperatures, timestamps, charger connection and charging status. It also stores session start/end information and details of posted heat and test notifications, including the configured threshold. Test entries are labeled separately. Opening the monitor alone does not record a history session. The app has no account or custom server upload for these battery records and does not attach them to Firebase Analytics events or ad requests.</p>
+<h2>2. Monitoring and notifications</h2>
+<p>Monitoring starts when you choose <strong>Start Monitoring</strong>. It uses an ongoing foreground service to observe Android battery updates while the app is in the background or the screen is off. Stop it in the app or with <strong>Stop Monitoring</strong> in its ongoing notification. It does not automatically restart on reboot or after you stop it. Android and device power settings can delay updates or alerts.</p>
+<p>Android 13 and later ask for notification permission. You can deny permission or change notification channels, sound and vibration in Android Settings; blocked notifications cannot deliver heat alerts. Posted alerts can show temperature and charging details on your lock screen, depending on your Android notification settings. A notification keeps its triggering details so you can open them even after a history entry has been removed.</p>
+<h2>3. Retention and deletion on your device</h2>
+<p>Choose <strong>7, 30 or 90 days</strong> for history retention in Settings; the default is 7 days. This applies to readings, alert events and completed session records. Views exclude expired records, and storage cleanup runs during app activity and maintenance while its process is alive. It does not start the app just to delete expired records.</p>
+<p><strong>Clear History</strong> asks for confirmation and removes saved readings, alert events, past session summaries and unused export rewards, while keeping your preferences. If monitoring is active, monitoring and notifications continue but history recording pauses for the rest of that session. Stop and start a new session to record again. Queued earlier samples cannot restore cleared records.</p>
+<p>Clear History does not delete exported documents, already-posted notification details or data held by Google services. Clear the app's storage in Android Settings or uninstall it to remove its private local data and preferences. Android automatic app backup is disabled by the app.</p>
+<h2>4. CSV export you choose</h2>
+<p>An optional rewarded ad can unlock one CSV export of your selected History range. The reward is granted only after Google's ad callback confirms it was earned. Canceling the document picker or a file-write error keeps that reward for retry; a successful write uses it. The app stores limited reward details locally to support retry, and a partial document may remain after a failed write.</p>
+<p>You choose the destination with Android's document picker. CSV files contain timestamps in UTC, temperatures in the selected unit, charger and charging details, data source and session IDs. The chosen provider may be local storage or a cloud service. Its handling of the file is governed by that provider. Delete exported copies separately; Clear History cannot remove them.</p>
+<h2>5. Google AdMob and UMP</h2>
+<p>The app uses Google AdMob for banner ads, eligible post-session interstitials and optional rewarded CSV exports. Ads require network access. Google's ads SDK may collect and share IP addresses (used to estimate general location), app/ad interactions, diagnostics and device or account identifiers, including the advertising ID where available, for advertising, measurement and fraud prevention. This SDK processing is separate from locally stored battery records. See <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads data disclosures</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>Google's User Messaging Platform (UMP) checks consent requirements and presents applicable privacy messages. Ad requests are gated by its consent readiness. Where required and available, reopen <strong>Privacy Choices</strong> in Settings to review advertising choices. These choices can affect ad availability and personalization; declining personalized ads does not itself mean that all SDK data processing stops. See <a href="https://developers.google.com/admob/android/privacy">Google's advertising privacy guidance</a>.</p>
+<h2>6. Firebase Analytics and consent</h2>
+<p>Firebase Analytics helps us understand app use through automatic events such as sessions and app lifecycle activity. Depending on consent and configuration, it may process app-instance and advertising identifiers, app/device information, and general location derived from IP addresses. The app does not set a custom user ID or send battery/history values as custom Analytics events. See <a href="https://support.google.com/analytics/answer/11582702">Google Analytics data disclosures</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
+<p>The app initializes Analytics with storage and advertising consent defaults denied. When UMP reports that consent is not required, the app enables Analytics storage; advertising consent defaults remain denied unless updated by applicable choices. Applicable UMP choices can be passed to Analytics through Google's Consent Mode. Advanced Consent Mode may send measurement without persistent identifiers even when storage consent is denied. Privacy Choices is available where required; the app does not offer a separate global Analytics switch. <a href="https://developers.google.com/admob/android/privacy/consent-mode">About UMP and Consent Mode</a>.</p>
+<h2>7. Provider processing, your requests and security</h2>
+<p>Google handles advertising and Analytics data under its service policies, consent signals and account settings. Processing can take place outside your country. The local history retention choice does not set Google's retention periods. Changing consent or clearing local history does not automatically delete previously transmitted Google data. Contact us with privacy or deletion questions so we can review the request and applicable provider procedures.</p>
+<p>If you email support, we receive your email address and the information you choose to send to answer your request. Avoid sending sensitive information or full exports unless needed. Private Android app storage helps protect local records, but no storage or network transmission is completely secure.</p>
+<h2>8. Children, updates and contact</h2>
+<p>Parents or guardians who believe a child has provided personal information to us should contact us so we can review it. We will update this page when the app's data practices change.</p>
+<div class="contact-box"><p><strong>Developer:</strong> TripleEdge Studio</p><p><strong>Email:</strong> <a href="mailto:zshn09171248@gmail.com">zshn09171248@gmail.com</a></p><p><strong>Subject:</strong> Battery Temp &amp; Heat Alerts privacy</p></div>
+<p><a href="index.html">About the app</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="support.html">Support</a> · <a href="../legal.html">All apps</a></p>
+</main></body></html>

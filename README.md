@@ -181,3 +181,50 @@ Folder: `tv_remote/`. Developer: TripleEdge Studio. Package: `com.tripleedgestud
 
 Pages describe the Android source: local TV control over Wi-Fi, local storage, AdMob + UMP, Firebase Analytics/Crashlytics and a one-time Play Billing purchase. `icon.png` is the approved launcher/store icon resized to 256x256. The homepage card shows "In review"; switch it to Live with the Play Store link once published.
 
+
+## Battery Temp & Heat Alerts
+
+Folder: `battery_monitor/` (the repository's snake_case convention). Installed Android name: **Battery Monitor**. Developer: **TripleEdge Studio**. Package: `com.tripleedgestudio.batterytempheatalerts`.
+
+- Landing: https://tripleedge-studio.vercel.app/battery_monitor/index.html
+- Privacy: https://tripleedge-studio.vercel.app/battery_monitor/privacy.html
+- Terms: https://tripleedge-studio.vercel.app/battery_monitor/terms.html
+- Support: https://tripleedge-studio.vercel.app/battery_monitor/support.html
+
+These are expected URLs after merge and deployment, not a claim of current publication. The clean existing checkout was branched from fetched `origin/main` as `add-battery-monitor`. No Android project files are changed.
+
+### Structure, assets and availability
+
+Compared `qibla_finder_compass/`, `usb_screen_mirroring/` and `ocr_text_scanner/`: privacy/terms/support are standalone white documents with duplicated inline legal styles and sibling/footer links. This app reuses those exact styles and contact details. Its additional landing page reuses the publisher homepage's dark styles, navigation and company footer, with only app-specific content and small scoped presentation rules. Utilities and the legal hub link to it; four direct HTML routes are in the sitemap. No framework build, routing or unrelated apps were changed.
+
+`battery_monitor/icon.png` is an unchanged copy of the approved `design/Aqua battery with copper lightning bolt.png` from the Android project (1,448,788 bytes). No light feature graphic or clean current screenshots were supplied. The earlier screenshot has markup and an outdated layout, so the site uses its icon-and-text fallback without a fabricated screenshot. Supply the approved light feature graphic and unmarked screenshots of the current four screens if a gallery is desired.
+
+On December 13, 2026, the intended Play URL, https://play.google.com/store/apps/details?id=com.tripleedgestudio.batterytempheatalerts, could not be retrieved by the available browser/network checks and exact-package search returned no results. This does not establish global unavailability. The app card and landing say **Preparing release**, with no app download button, Live/In review badge or automatic Play metadata registration. Confirm public availability before adding the store action. The existing developer-wide Google Play navigation is retained.
+
+The canonical host is verified from existing README, canonical tags, robots.txt and sitemap.xml as `https://tripleedge-studio.vercel.app`; GitHub's About link uses a different deployment alias. Live host/contact retrieval was unavailable during this review. Support `zshn09171248@gmail.com` is reused from the existing published repository pages and README; inbox operation and production Vercel settings were not tested.
+
+### Policy evidence and owner review
+
+Read-only review of the local Android project at `F:\Android\Projects\Battery Temperatur & Heat Alert` covered ANDROID_STUDIO_HANDOFF.md, Phase 4 documentation, manifest, Gradle dependencies, BatteryReading/BatteryRepository, SettingsRepository, HistoryStore, AdsCoordinator and CsvExportController. Source supports local private Room/DataStore records, 7/30/90-day retention (default 7), generation-protected Clear History with recording paused until the next session, notification details surviving cleared history, user-selected SAF exports, callback-earned one-export rewards with cancel/error retries, AdMob 24.9.0, UMP 3.2.0 and Analytics 22.5.0. No custom battery/history upload or custom Analytics event/user-ID calls were found. This is source inspection, not a device or SDK network audit.
+
+Provider references reviewed:
+
+- https://developers.google.com/admob/android/privacy/play-data-disclosure
+- https://developers.google.com/admob/android/privacy
+- https://developers.google.com/admob/android/privacy/consent-mode
+- https://support.google.com/analytics/answer/11582702
+- https://firebase.google.com/docs/analytics/android/configure-data-collection
+- https://firebase.google.com/support/privacy
+
+Before approving publication, confirm:
+
+1. Enable/verify Consent Mode and applicable messages in AdMob Privacy & messaging, and verify Firebase/GA4 linking. The source starts four consent purposes denied, grants Analytics storage when UMP reports NOT_REQUIRED, and otherwise relies on configured UMP forwarding. Advanced mode may send measurement with storage denied. There is no independent global Analytics switch; do not promise no network traffic before consent. Live regional behavior and Console configuration remain unverified.
+2. Review the exact shipped SDK behavior, mediation/providers if later added, GA4 advertising/data-sharing settings, provider retention/deletion procedures and Play Data safety declarations. Google's current disclosure pages describe latest SDKs rather than establishing a binary audit of these older pinned versions. No fixed Google/support-email retention, deletion SLA or data residency has been invented.
+3. Confirm final audience/age-directed ad treatment, applicable legal notices and this policy against the distributed app. Existing company identity and support address are reused; no new email, street address, age threshold or legal jurisdiction is invented. Parent/guardian contact wording does not establish Play target-audience approval.
+4. After website deployment, manually set this privacy URL in the Android project's currently blank PRIVACY_POLICY_URL configuration and in relevant Play/AdMob settings. This website task does not edit Android, publish consent messages or submit any Console declarations.
+
+### Verification
+
+Run `node validate-site.mjs` and `git diff --check`. Preview the static site from this repository root; check this app's four pages, Utilities card, legal hub, links, icon, mobile wrapping and keyboard navigation. No Android build, install, push, merge or deployment is part of this change.
+
+Local checks completed December 14, 2026: static HTML/link/template/sitemap validation and `git diff --check`; headless Chrome rendered the landing at 390px and 1280px and all three legal/support pages at 390px, with no horizontal overflow. The landing reused the publisher header/footer, and the catalog card/icon rendered. Preview images are outside this repository. These checks do not verify deployment, live Play status, Console settings or the distributed Android app.
