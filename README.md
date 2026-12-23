@@ -228,3 +228,16 @@ Before approving publication, confirm:
 Run `node validate-site.mjs` and `git diff --check`. Preview the static site from this repository root; check this app's four pages, Utilities card, legal hub, links, icon, mobile wrapping and keyboard navigation. No Android build, install, push, merge or deployment is part of this change.
 
 Local checks completed December 14, 2026: static HTML/link/template/sitemap validation and `git diff --check`; headless Chrome rendered the landing at 390px and 1280px and all three legal/support pages at 390px, with no horizontal overflow. The landing reused the publisher header/footer, and the catalog card/icon rendered. Preview images are outside this repository. These checks do not verify deployment, live Play status, Console settings or the distributed Android app.
+
+## Construction Calculators
+
+Folder: `construction_calculator/`. Developer: **TripleEdge Studio**. Package: `com.tripleedgestudio.constructioncalculator`. Category: Tools (listed under Utilities).
+
+- Landing: https://tripleedge-studio.vercel.app/construction_calculator/index.html
+- Privacy: https://tripleedge-studio.vercel.app/construction_calculator/privacy.html
+- Terms: https://tripleedge-studio.vercel.app/construction_calculator/terms.html
+- Support: https://tripleedge-studio.vercel.app/construction_calculator/support.html
+
+Expected URLs after merge and deployment. The pages follow the `battery_monitor/` landing and legal templates. `icon.png` is an unchanged copy of the Android project's in-app brand icon (512×512). Images in the project's screenshot folder are promotional mockups that differ from the app, so none are used. The card says **Preparing release**; add the Play link (https://play.google.com/store/apps/details?id=com.tripleedgestudio.constructioncalculator) only after the listing is confirmed public.
+
+Content was checked on December 23, 2026 against the local Android source (manifest, database, settings, backup, PDF report, ads and analytics code). This is source inspection, not a device or network audit. Before publication the owner should confirm the AdMob privacy messages, Firebase/AdMob console data settings, the Play Data safety answers and target audience, then set the app's blank privacy and terms links to these URLs.
