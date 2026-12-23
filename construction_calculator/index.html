@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Calculators — TripleEdge Studio</title>
+<meta name="description" content="Android construction calculator for concrete, brick, steel, tiles, paint and excavation, with project budgets, material rates and PDF estimate reports.">
+<link rel="canonical" href="https://tripleedge-studio.vercel.app/construction_calculator/index.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Construction Calculators"><meta property="og:description" content="Android construction calculator for concrete, brick, steel, tiles, paint and excavation, with project budgets, material rates and PDF estimate reports."><meta property="og:url" content="https://tripleedge-studio.vercel.app/construction_calculator/index.html"><meta property="og:image" content="https://tripleedge-studio.vercel.app/construction_calculator/icon.png"><meta property="og:image:alt" content="Construction Calculators app icon"><meta property="og:site_name" content="TripleEdge Studio">
+<meta name="theme-color" content="#080c12"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg: #080c12;
+      --bg-elevated: #0d121c;
+      --surface: #121a26;
+      --surface-hover: #182030;
+      --border: rgba(255,255,255,.07);
+      --border-hover: rgba(56,189,248,.35);
+      --text: #f0f2f8;
+      --muted: #8b93a8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,.12);
+      --accent-glow: rgba(14,165,233,.45);
+      --accent-2: #f59e0b;
+      --live: #34d399;
+      --live-bg: rgba(52,211,153,.12);
+      --review: #fbbf24;
+      --review-bg: rgba(251,191,36,.12);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-display: "Outfit", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -20%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 90% 10%, rgba(245,158,11,.09), transparent),
+        radial-gradient(ellipse 35% 25% at 5% 60%, rgba(56,189,248,.06), transparent);
+      pointer-events: none; z-index: 0;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 200;
+      background: var(--accent); color: #fff; padding: 10px 14px;
+      font-weight: 600; text-decoration: none; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; top: 0; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      background: rgba(8,12,18,.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px; gap: 16px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); flex-shrink: 0;
+    }
+    .nav-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #f59e0b);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 13px; font-weight: 800;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .nav-name {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+      letter-spacing: -.02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .nav-link {
+      color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px; transition: color .2s, background .2s;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,.05); }
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 10px;
+      font-weight: 600; font-size: .8125rem;
+      text-decoration: none; white-space: nowrap;
+      background: #0284c7; color: #ffffff;
+      border: 1px solid rgba(255,255,255,.12);
+      text-shadow: 0 1px 2px rgba(0,0,0,.25);
+      box-shadow: 0 2px 12px rgba(14,165,233,.4), inset 0 1px 0 rgba(255,255,255,.15);
+      transition: background .2s, box-shadow .2s, transform .2s;
+      margin-left: 4px;
+    }
+    .btn-nav:hover {
+      background: #0ea5e9; color: #ffffff;
+      box-shadow: 0 4px 20px rgba(14,165,233,.5), inset 0 1px 0 rgba(255,255,255,.2);
+      transform: translateY(-1px);
+    }
+    .btn-nav svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .hero {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 72px 24px 56px;
+      max-width: 760px; margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: .75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .14em;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      font-weight: 800; letter-spacing: -.03em; line-height: 1.12;
+      background: linear-gradient(180deg, #fff 20%, #b8c8d8);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .tagline {
+      color: var(--muted); margin-top: 18px;
+      font-size: 1.0625rem; line-height: 1.75;
+      max-width: 540px; margin-inline: auto;
+    }
+    .hero-cta {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .stats-strip {
+      position: relative; z-index: 1;
+      max-width: 520px; margin: 0 auto 8px;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1px; background: var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .stat-item {
+      background: var(--surface); padding: 22px 16px; text-align: center;
+    }
+    .stat-item strong {
+      display: block; font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em;
+    }
+    .stat-item strong.live { color: var(--live); }
+    .stat-item strong.review { color: var(--review); }
+    .stat-item span {
+      display: block; font-size: .75rem; color: var(--muted);
+      margin-top: 4px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    .status-legend {
+      position: relative; z-index: 1;
+      max-width: 520px; margin: 20px auto 0;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 24px;
+      padding: 0 24px;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8rem; color: var(--muted); font-weight: 500;
+    }
+    .legend-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .legend-dot.live { background: var(--live); box-shadow: 0 0 8px var(--live); }
+    .legend-dot.review { background: var(--review); }
+
+    main {
+      position: relative; z-index: 1;
+      max-width: 1160px; margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+    .section-header { margin-bottom: 28px; }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em;
+    }
+    .section-header p {
+      color: var(--muted); font-size: .9rem; margin-top: 6px;
+      max-width: 520px;
+    }
+
+    .chip-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .68rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .06em;
+      padding: 5px 10px; border-radius: 100px;
+      line-height: 1; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .chip-dot::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .chip-live {
+      background: var(--live-bg); color: var(--live);
+      border-color: rgba(52,211,153,.25);
+    }
+    .chip-live.chip-dot::before { background: var(--live); box-shadow: 0 0 6px var(--live); }
+    .chip-review {
+      background: var(--review-bg); color: var(--review);
+      border-color: rgba(251,191,36,.28);
+    }
+    .chip-review.chip-dot::before { background: var(--review); }
+    a.chip-privacy {
+      text-decoration: none; color: #7dd3fc;
+      background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.22);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    a.chip-privacy:hover { background: rgba(56,189,248,.18); color: #bae6fd; border-color: rgba(56,189,248,.35); }
+    a.chip-privacy-icon {
+      padding: 7px;
+      border-radius: 10px;
+      line-height: 0;
+    }
+    a.chip-privacy svg { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+
+    .category .featured { margin-bottom: 0; }
+    .featured {
+      display: grid; grid-template-columns: 1fr 1.25fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      overflow: hidden; margin-bottom: 52px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .featured:hover {
+      border-color: rgba(56,189,248,.35);
+      box-shadow: 0 24px 64px rgba(0,0,0,.35), 0 0 0 1px rgba(56,189,248,.08);
+    }
+    .featured-visual {
+      position: relative;
+      background: linear-gradient(155deg, #0c2740 0%, #123652 35%, #1a2840 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 48px 32px; min-height: 300px;
+    }
+    .featured-visual::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 45% 55%, rgba(56,189,248,.2), transparent 60%);
+    }
+    .featured-visual::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    }
+    .featured-icon {
+      position: relative; z-index: 1;
+      width: 100px; height: 100px; border-radius: 26px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 24px 64px rgba(14,165,233,.35), 0 0 0 1px rgba(255,255,255,.12);
+      overflow: hidden;
+      background: #1a2434;
+    }
+    .featured-icon img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .featured-content {
+      padding: 40px 40px 40px 36px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .featured-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem; font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.25;
+    }
+    .featured-content .chip-row { margin-top: 12px; margin-bottom: 16px; }
+    .featured-content p {
+      color: var(--muted); font-size: .9375rem; line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .featured-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .category { margin-bottom: 44px; }
+    .category-label {
+      font-size: .72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--muted); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .category-label::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .app-card {
+      position: relative;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+      min-height: 100%;
+    }
+    .app-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--card-accent, var(--accent)), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 48px rgba(0,0,0,.28);
+    }
+    .app-card:hover::before { opacity: 1; }
+    .app-card[data-accent="cyan"] { --card-accent: #38bdf8; }
+    .app-card[data-accent="amber"] { --card-accent: #fbbf24; }
+    .app-card[data-accent="purple"] { --card-accent: #c084fc; }
+    .app-card[data-accent="green"] { --card-accent: #34d399; }
+    .app-card[data-accent="pink"] { --card-accent: #f472b6; }
+    .app-card[data-accent="violet"] { --card-accent: #a78bfa; }
+    .app-card[data-accent="rose"] { --card-accent: #fb7185; }
+    .app-card[data-accent="indigo"] { --card-accent: #818cf8; }
+
+    .app-card-top {
+      padding: 20px 20px 0;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .app-icon {
+      flex-shrink: 0;
+      width: 56px; height: 56px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.22);
+      overflow: hidden;
+    }
+    .app-icon img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .app-icon.has-img { background: #1a2434; }
+    .app-icon.anime { background: linear-gradient(145deg, #a78bfa, #6d28d9); }
+    .app-icon.gif { background: linear-gradient(145deg, #34d399, #059669); }
+    .app-icon.pets { background: linear-gradient(145deg, #f472b6, #db2777); }
+
+    .app-meta { min-width: 0; }
+    .app-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -.01em; line-height: 1.35;
+    }
+    .app-card-body {
+      padding: 14px 20px 20px;
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .app-card p {
+      color: var(--muted); font-size: .85rem; line-height: 1.65;
+      flex: 1; margin: 12px 0 0;
+    }
+    .app-card-footer {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .btn-store {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: .8125rem;
+    }
+    .app-card-footer-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .app-card-footer-row .btn-store { flex: 1; min-width: 0; }
+    .btn-play-web {
+      flex-shrink: 0;
+      width: 46px;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .btn-play-web:hover {
+      background: rgba(56,189,248,.12);
+      border-color: rgba(56,189,248,.35);
+      color: #7dd3fc;
+    }
+    .btn-play-web svg { width: 20px; height: 20px; }
+    .app-card-footer--pad {
+      min-height: 47px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: .875rem;
+      text-decoration: none; transition: all .2s;
+      border: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary {
+      background: #0284c7; color: #fff;
+      border: 1px solid rgba(255,255,255,.1);
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+      box-shadow: 0 4px 16px rgba(14,165,233,.35);
+    }
+    .btn-primary:hover {
+      background: #0ea5e9;
+      box-shadow: 0 6px 24px rgba(14,165,233,.45);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,.05); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.09); }
+    .btn svg.icon-play { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 44px 24px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .nav-logo { width: 32px; height: 32px; font-size: 12px; }
+    .footer-brand span { font-family: var(--font-display); font-weight: 700; font-size: .95rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: .875rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy {
+      width: 100%; padding-top: 22px; margin-top: 4px;
+      border-top: 1px solid var(--border);
+      font-size: .78rem; color: #5c6478; text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .featured { grid-template-columns: 1fr; }
+      .featured-visual { min-height: 200px; padding: 36px 24px; }
+      .featured-content { padding: 28px 24px 32px; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .nav-link { display: none; }
+      .hero { padding: 48px 20px 40px; }
+      .grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-brand, .footer-links { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important; transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .app-card:hover, .btn-primary:hover, .btn-nav:hover { transform: none; }
+    }
+  </style>
+<style>
+  .app-hero-icon { width: 144px; height: 144px; border-radius: 28px; margin-bottom: 24px; }
+  .app-card-top h3 { grid-column: 1 / -1; }
+  .hero, main { --accent: #fb923c; --border-hover: rgba(249,115,22,.4); }
+  .hero .btn-primary { background: #c2410c; box-shadow: 0 4px 16px rgba(249,115,22,.3); }
+  .hero .btn-primary:hover { background: #ea580c; }
+  .app-note { margin-top: 32px; color: var(--muted); line-height: 1.8; overflow-wrap: anywhere; }
+  .app-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .app-note a, .app-links a { color: var(--accent); }
+</style>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">
+        <div class="nav-logo" aria-hidden="true">TE</div>
+        <span class="nav-name">TripleEdge Studio</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html#apps">Apps</a>
+        <a class="nav-link" href="../legal.html">Legal</a>
+        <a class="btn-nav" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/developer?id=TripleEdge+Studio">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5ZM16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12ZM20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81ZM6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+  </nav>
+<header class="hero">
+  <img class="app-hero-icon" src="icon.png" alt="Construction Calculators app icon: glass calculator over an orange steel beam" width="144" height="144">
+  <p class="hero-eyebrow">TripleEdge Studio · Android · Tools</p>
+  <h1>Construction Calculators</h1>
+  <p class="tagline">Estimate materials and costs for your building work, from concrete and steel to tiles and paint.</p>
+  <div class="hero-cta"><a class="btn btn-primary" href="#features">Explore features</a><a class="btn btn-ghost" href="support.html">Support</a></div>
+  <p class="app-note"><span class="chip">Preparing release</span></p>
+</header>
+<main id="main">
+  <section id="features" aria-labelledby="features-title"><div class="section-header"><h2 id="features-title">From quantities to a site-ready report</h2><p>Calculators, projects, rates and reports in one app.</p></div><div class="grid"><article class="app-card" data-accent="amber"><div class="app-card-top"><h3>100+ calculators</h3></div><div class="app-card-body"><p>113 calculators for concrete, masonry, steel, areas, earthwork, finishing, roofing, cost and unit conversion.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Concrete, slabs and RCC</h3></div><div class="app-card-body"><p>Concrete volume with cement, sand and aggregate, plus slabs, beams, columns, footings and foundations.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Brick and mortar</h3></div><div class="app-card-body"><p>Brick and block walls, mortar volume and room masonry estimates.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Steel and rebar weight</h3></div><div class="app-card-body"><p>Bar weight, rebar cutting lists and reinforcement mesh.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Tiles and flooring</h3></div><div class="app-card-body"><p>Floor and wall tiles, grout, adhesive and drywall with wastage.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Paint and plaster</h3></div><div class="app-card-body"><p>Paint quantity, plaster materials and painting cost.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Area and square footage</h3></div><div class="app-card-body"><p>Areas of common shapes in metric or imperial units.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Excavation and earthwork</h3></div><div class="app-card-body"><p>Excavation volumes and related earthwork quantities.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Cost estimation</h3></div><div class="app-card-body"><p>House construction and material cost estimates using your own values.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Custom material rates</h3></div><div class="app-card-body"><p>Keep your supplier prices and apply them to estimates and purchase lists.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Projects and budgets</h3></div><div class="app-card-body"><p>Group calculations, expenses, client details and notes by project.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>History and favorites</h3></div><div class="app-card-body"><p>Reopen past calculations and keep frequent calculators close.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Engineering diagrams</h3></div><div class="app-card-body"><p>Labelled diagrams and the stated formula help you check inputs.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>PDF estimation reports</h3></div><div class="app-card-body"><p>Create A4 reports with your company details, then share, print or save.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Purchase lists</h3></div><div class="app-card-body"><p>Turn material quantities into a list and share it as text or CSV.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Metric and imperial</h3></div><div class="app-card-body"><p>Switch measurement systems or choose custom units.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>20 languages</h3></div><div class="app-card-body"><p>Use the app in your preferred language, in light or dark appearance.</p></div></article>
+<article class="app-card" data-accent="amber"><div class="app-card-top"><h3>Offline calculations</h3></div><div class="app-card-body"><p>Calculate on site without a connection. No account is needed.</p></div></article></div></section>
+  <section class="app-note" aria-labelledby="limits-title"><h2 id="limits-title">Estimates, not engineering approval</h2><p>Results are for quantity estimation, budgeting and information. They are not certified structural designs and do not replace building codes or professional advice. Verify critical calculations with a qualified engineer.</p></section>
+  <section class="app-note" aria-labelledby="privacy-title"><h2 id="privacy-title">Your data and choices</h2><p>Projects and calculations stay on your device unless you export or share them. The app shows Google AdMob ads, including an optional rewarded ad for 30 minutes without banner and pop-up ads, and uses Firebase Analytics. Those services process some device and usage data.</p><div class="app-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="support.html">Support</a></div><p>Android package: com.tripleedgestudio.constructioncalculator</p></section>
+</main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" aria-hidden="true">TE</div>
+        <span>TripleEdge Studio</span>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:zshn09171248@gmail.com?subject=TripleEdge%20Studio%20%E2%80%94%20Support">Support</a>
+        <a href="../legal.html">Legal &amp; privacy</a>
+        <a href="../terms.html">Terms of Service</a>
+      </div>
+      <p class="footer-copy">© 2026 TripleEdge Studio. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+  </footer>
+</body></html>
